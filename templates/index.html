@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Speedcubing Tracker — игроки{% endblock %}
+{% block content %}
+<h1>Игроки</h1>
+<p class="lead">Выберите игрока, чтобы увидеть его статистику, график прогресса
+   и добавить новую сборку.</p>
+
+<div class="cards">
+    {% for u in users %}
+    <a class="card" href="{{ url_for('user_page', user_id=u['user_id']) }}">
+        <h3>{{ u['nickname'] }}</h3>
+        <p>основная головоломка: {{ u['main_puzzle'] }}</p>
+        <span class="card-link">открыть статистику &rarr;</span>
+    </a>
+    {% endfor %}
+</div>
+
+<h2>Тренировочные сессии</h2>
+<table>
+    <thead>
+        <tr><th>#</th><th>Игрок</th><th>Головоломка</th><th>Дата</th>
+            <th>Час</th><th>План сборок</th></tr>
+    </thead>
+    <tbody>
+        {% for s in sessions %}
+        <tr>
+            <td>{{ s['session_id'] }}</td>
+            <td>{{ s['user_id'] }}</td>
+            <td>{{ s['puzzle'] }}</td>
+            <td>{{ s['date'] }}</td>
+            <td>{{ s['hour'] }}:00</td>
+            <td>{{ s['planned_solves'] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Speedcubing Tracker{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <div class="container header-row">
+        <a class="logo" href="{{ url_for('index') }}">Speedcubing<span>Tracker</span></a>
+        <nav>
+            <a href="{{ url_for('progress_page') }}">Прогресс</a>
+            <a href="{{ url_for('sessions_page') }}">Сессии</a>
+            <a href="{{ url_for('scramble_page') }}">Скрамблы</a>
+        </nav>
+    </div>
+</header>
+<main class="container">
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="flash">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+<footer class="container">
+    <p>Учебный проект по курсу Python (МФТИ). Данные синтетические,
+       метрики считаются по правилам WCA: aoN — среднее последних N сборок
+       с отбрасыванием лучшего и худшего результата.</p>
+</footer>
+</body>
+</html>
