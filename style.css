@@ -1,0 +1,218 @@
+:root {
+    --bg: #f5f7fb;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --dark: #111827;
+    --border: #e5e7eb;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+header {
+    background: var(--dark);
+    padding: 14px 0;
+    margin-bottom: 28px;
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.logo {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.3rem;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #60a5fa;
+    margin-left: 2px;
+}
+
+nav a {
+    color: #d1d5db;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #fff;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-size: 1.4rem;
+    margin: 32px 0 14px;
+}
+
+.lead {
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.flash {
+    background: #dbeafe;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 10px 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+a.card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    color: var(--text);
+    text-decoration: none;
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+
+a.card:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+a.card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+}
+
+a.card p {
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.card-link {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.stat {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.stat .k {
+    display: block;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.stat .v {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.note {
+    background: #fff;
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 12px 16px;
+}
+
+img.plot {
+    display: block;
+    max-width: 100%;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 20px 0;
+}
+
+.add-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.add-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+table {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.good {
+    color: #15803d;
+    font-weight: 600;
+}
+
+.pen-ok {
+    color: #15803d;
+}
+
+.pen-p2 {
+    color: #b45309;
+    font-weight: 600;
+}
+
+.pen-dnf {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+.scramble-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px 20px;
+    margin: 24px 0;
+    text-align: center;
+}
+
+.scramble {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: 1.9rem;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+footer {
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 30px 0;
+}
