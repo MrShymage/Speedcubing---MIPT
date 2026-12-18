@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Прогресс всех игроков — Speedcubing Tracker{% endblock %}
+{% block content %}
+<h1>Прогресс всех игроков</h1>
+<p class="lead">Сравнение среднего времени первых 100 и последних 100 сборок —
+   так видно долгосрочный прогресс, который не заметен на отдельных сборках.</p>
+
+{% if plot %}
+<img class="plot" src="{{ url_for('static', filename=plot) }}" alt="Сравнение прогресса игроков">
+{% endif %}
+
+<table>
+    <thead>
+        <tr><th>Игрок</th><th>Первые 100, c</th><th>Последние 100, c</th><th>Улучшение</th></tr>
+    </thead>
+    <tbody>
+        {% for p in players %}
+        <tr>
+            <td>{{ p.nickname }}</td>
+            <td>{{ p.first100 }}</td>
+            <td>{{ p.last100 }}</td>
+            <td class="good">−{{ p.improvement_pct }}%</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
