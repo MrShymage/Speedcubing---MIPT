@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Секундомер — {{ user['nickname'] }}{% endblock %}
+{% block content %}
+<h1>Секундомер: {{ user['nickname'] }}</h1>
+<p class="lead">Нажмите пробел или кнопку «Старт», чтобы начать, и ещё раз — чтобы остановить.</p>
+
+<div class="timer-panel">
+    <output id="timer" class="timer-display" aria-live="polite">0.00</output>
+    <button id="timer-toggle" class="button" type="button">Старт</button>
+    <p id="timer-hint" class="muted">Пробел — старт / стоп. Во время ввода времени клавиша отключена.</p>
+</div>
+<form id="solve-form" class="add-form" method="post"
+      action="{{ url_for('add_solve', user_id=user['user_id']) }}">
+    <input id="solve-time" type="hidden" name="time_sec">
+    <input type="hidden" name="puzzle" value="{{ user['main_puzzle'] }}">
+    <label>Штраф
+        <select name="penalty">
+            <option>OK</option>
+            <option>+2</option>
+            <option>DNF</option>
+        </select>
+    </label>
+    <button id="save-solve" type="submit" disabled>Сохранить сборку</button>
+</form>
+<p><a href="{{ url_for('user_page', user_id=user['user_id']) }}">Вернуться к статистике</a></p>
+
+<script src="{{ url_for('static', filename='timer.js') }}" defer></script>
+{% endblock %}

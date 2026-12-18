@@ -12,7 +12,10 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
     user_id     INTEGER PRIMARY KEY,
     nickname    TEXT NOT NULL UNIQUE,
-    main_puzzle TEXT DEFAULT '3 * 3'
+    main_puzzle TEXT DEFAULT '3 * 3',
+    wca_id      TEXT UNIQUE,
+    wca_name    TEXT,
+    wca_country TEXT
 );
 
 CREATE TABLE IF NOT EXISTS sessions (
@@ -47,6 +50,17 @@ def init_db():
     """Создаёт таблицы, если их ещё нет."""
     with get_db() as conn:
         conn.executescript(SCHEMA)
+        columns = {row["name"] for row in
+                   conn.execute("PRAGMA table_info(users)").fetchall()}
+        for column, definition in (
+                ("wca_id", "TEXT"),
+                ("wca_name", "TEXT"),
+                ("wca_country", "TEXT")):
+            if column not in columns:
+                conn.execute(f"ALTER TABLE users ADD COLUMN {column} {definition}")
+        conn.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_users_wca_id "
+            "ON users(wca_id) WHERE wca_id IS NOT NULL")
 
 
 def query(sql, params=()):

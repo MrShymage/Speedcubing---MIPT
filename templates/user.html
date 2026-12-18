@@ -3,6 +3,31 @@
 {% block content %}
 <h1>{{ user['nickname'] }}</h1>
 
+<p><a class="button" href="{{ url_for('timer_page', user_id=user['user_id']) }}">Открыть секундомер</a></p>
+
+<section class="wca-card">
+    <h2>Профиль WCA</h2>
+    {% if user['wca_id'] %}
+    <p>
+        <a href="https://www.worldcubeassociation.org/persons/{{ user['wca_id'] }}"
+           target="_blank" rel="noopener noreferrer">{{ user['wca_name'] or user['wca_id'] }}</a>
+        {% if user['wca_country'] %} · {{ user['wca_country'] }}{% endif %}
+        <span class="muted">({{ user['wca_id'] }})</span>
+    </p>
+    {% else %}
+    <p class="muted">Свяжите аккаунт с официальным профилем, чтобы показывать данные WCA.</p>
+    {% endif %}
+    <form class="add-form" method="post"
+          action="{{ url_for('link_wca_profile', user_id=user['user_id']) }}">
+        <label>WCA ID
+            <input type="text" name="wca_id" value="{{ user['wca_id'] or '' }}"
+                   placeholder="2014ZEMD01" pattern="[0-9]{4}[A-Za-z]{4}[0-9]{2}"
+                   maxlength="10" required>
+        </label>
+        <button type="submit">{{ 'Обновить профиль' if user['wca_id'] else 'Связать с WCA' }}</button>
+    </form>
+</section>
+
 <div class="stats">
     <div class="stat"><span class="k">сборок</span><span class="v">{{ summary.solves }}</span></div>
     <div class="stat"><span class="k">PB single</span>

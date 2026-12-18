@@ -2,6 +2,7 @@
 
 Запуск: python app.py (потом открыть http://127.0.0.1:5000)
 """
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -12,9 +13,10 @@ import charts
 import db
 import scramble
 from stats import load_solves, progress_bars, user_summary
+import wca_api
 
 app = Flask(__name__)
-app.secret_key = "speedcubing-tracker-mipt"   # нужен для flash-сообщений
+app.secret_key = os.getenv("FLASK_SECRET_KEY", "dev-only-change-me")
 
 PUZZLES = ("3 * 3", "2 * 2", "4 * 4", "Pyraminx")
 PENALTIES = ("OK", "+2", "DNF")
@@ -61,6 +63,38 @@ def user_page(user_id):
     return render_template("user.html", user=user[0], summary=summary,
                            progress=progress, last=last, ao12_map=ao12_map,
                            trend_plot=trend_plot)
+
+
+@app.route("/user/<int:user_id>/wca", methods=["POST"])
+def link_wca_profile(user_id):
+    user = db.query("SELECT * FROM users WHERE user_id = ?", (user_id,))
+    if not user:
+        abort(404)
+    wca_id = request.form.get("wca_id", "").strip().upper()
+    try:
+        person = wca_api.fetch_person(wca_id)
+        existing = db.query(
+            "SELECT user_id FROM users WHERE wca_id = ? AND user_id != ?",
+            (person["id"], user_id))
+        if existing:
+            flash("Этот WCA ID уже привязан к другому игроку.")
+        else:
+            db.execute(
+                "UPDATE users SET wca_id = ?, wca_name = ?, wca_country = ? "
+                "WHERE user_id = ?",
+                (person["id"], person["name"], person["country_iso2"], user_id))
+            flash(f"Профиль WCA {person['name']} привязан.")
+    except wca_api.WCAAPIError as error:
+        flash(str(error))
+    return redirect(url_for("user_page", user_id=user_id))
+
+
+@app.route("/timer/<int:user_id>")
+def timer_page(user_id):
+    user = db.query("SELECT * FROM users WHERE user_id = ?", (user_id,))
+    if not user:
+        abort(404)
+    return render_template("timer.html", user=user[0])
 
 
 @app.route("/user/<int:user_id>/add", methods=["POST"])

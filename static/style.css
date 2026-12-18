@@ -184,6 +184,34 @@ tr:nth-child(even) td { background: #f4f6f8; }
     letter-spacing: 1px;
 }
 
+.wca-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 0 16px 16px;
+    margin: 20px 0;
+}
+
+.wca-card h2 { margin-top: 16px; }
+.muted { color: #777; }
+
+.timer-panel {
+    background: #fff;
+    border: 1px solid #ddd;
+    margin: 20px 0;
+    padding: 26px;
+    text-align: center;
+}
+
+.timer-display {
+    display: block;
+    font: bold clamp(3rem, 12vw, 6rem) "Courier New", monospace;
+    color: #1c2733;
+    margin-bottom: 16px;
+}
+
+.timer-panel .button { min-width: 150px; font-size: 1.1rem; }
+.add-form button:disabled { opacity: 0.5; cursor: not-allowed; }
+
 footer {
     margin-top: 44px;
     padding: 18px 0 26px;

@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import db  # noqa: E402
 import seed_db  # noqa: E402
+import wca_api  # noqa: E402
 from app import app  # noqa: E402
 from stats import rolling_ao, user_summary  # noqa: E402
 from scramble import generate_scramble  # noqa: E402
@@ -103,6 +104,42 @@ def test_scramble_page(client):
     page = client.get("/scramble").data.decode()
     # на странице должен быть скрамбл из ходов с гранями U/D/L/R/F/B
     assert any(face in page for face in ("U", "R", "F"))
+
+
+def test_timer_page(client):
+    page = client.get("/timer/1").data.decode()
+    assert "Секундомер" in page
+    assert "timer.js" in page
+    assert client.get("/timer/999").status_code == 404
+
+
+def test_link_wca_profile(client, monkeypatch):
+    monkeypatch.setattr(wca_api, "fetch_person", lambda wca_id: {
+        "id": wca_id, "name": "Alex Example", "country_iso2": "US",
+        "gender": "m", "url": "https://www.worldcubeassociation.org/persons/" + wca_id,
+    })
+    response = client.post("/user/1/wca", data={"wca_id": "2014zemd01"},
+                           follow_redirects=True)
+    assert response.status_code == 200
+    assert "Alex Example" in response.data.decode()
+    assert db.query("SELECT wca_id FROM users WHERE user_id = 1")[0]["wca_id"] == "2014ZEMD01"
+
+
+def test_link_wca_profile_duplicate_is_rejected(client, monkeypatch):
+    monkeypatch.setattr(wca_api, "fetch_person", lambda wca_id: {
+        "id": wca_id, "name": "Alex Example", "country_iso2": "US",
+        "gender": "m", "url": "",
+    })
+    client.post("/user/1/wca", data={"wca_id": "2014zemd01"})
+    response = client.post("/user/2/wca", data={"wca_id": "2014zemd01"},
+                           follow_redirects=True)
+    assert "уже привязан" in response.data.decode()
+    assert db.query("SELECT wca_id FROM users WHERE user_id = 2")[0]["wca_id"] is None
+
+
+def test_wca_api_rejects_malformed_id():
+    with pytest.raises(wca_api.WCAAPIError, match="корректный WCA ID"):
+        wca_api.fetch_person("../invalid")
 
 
 # ---------- тесты статистики ----------
